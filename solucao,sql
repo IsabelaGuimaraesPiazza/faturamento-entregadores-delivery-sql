@@ -1,0 +1,8 @@
+SELECT E.nome_entregador,
+SUM(D.valor_pedido) AS valor_total
+FROM ENTREGADORES E 
+INNER JOIN ENTREGAS_DELIVERY D
+ON E.id_entregador = D.id_entregador
+WHERE D.status_entrega = 'Entregue'
+GROUP BY E.nome_entregador
+ORDER BY valor_total DESC;
